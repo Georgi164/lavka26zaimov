@@ -1,0 +1,13 @@
+--- upload file
+
+git add*
+git commit -m 'message'
+git push
+
+---
+git pull
+--
+
+--- config
+git config --global user.name 'Gdankov'
+git config --global user.email 'georgi_s_dankov@zaimov-pl.com'
