@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Панел за служители · Лавка{% endblock %}
+{% block content %}
+<section class="staff-hero"><div><p class="eyebrow">Вътрешен панел</p><h1>Управление на<br><em>поръчките.</em></h1><p>Намери поръчка по номер, име или код и потвърди получаването ѝ.</p></div><a class="logout-link" href="{{ url_for('staff_logout') }}">Изход</a></section>
+<section class="staff-layout">
+  <div class="orders-box"><div class="toolbar"><div><p class="eyebrow">Опашка <span class="live-status"><i></i> На живо</span></p><h2>Последни поръчки</h2></div><form id="search-form"><input id="search-input" placeholder="№, име или код"><button type="submit">Търси</button></form></div><div id="orders-list" class="orders-list"><p class="muted">Зареждане...</p></div></div>
+  <aside id="order-detail" class="detail-box"><div class="detail-placeholder">Избери поръчка от списъка, за да видиш подробностите.</div></aside>
+</section>
+<aside id="new-order-toast" class="notification-toast hidden" role="alert" aria-live="assertive">
+  <div class="toast-icon">!</div>
+  <div class="toast-copy"><p>Нова поръчка</p><strong id="toast-order-number">—</strong><span id="toast-customer">Има поръчка за изпълнение.</span></div>
+  <a class="toast-link" href="{{ url_for('staff') }}#orders-list">Към поръчките <span>→</span></a>
+  <button id="toast-close" class="toast-close" type="button" aria-label="Затвори">×</button>
+</aside>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='staff.js') }}"></script>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Вход за служители · Лавка{% endblock %}
+{% block content %}
+<section class="login-page">
+  <div class="login-card">
+    <div class="login-icon">✉</div>
+    <p class="eyebrow">За служители</p>
+    <h1>Вход в панела</h1>
+    <p class="login-copy">Входът е заключен към този служебен акаунт:</p>
+    <p class="login-account">{{ staff_email }}</p>
+    {% if setup_required %}<div class="auth-setup"><img src="{{ totp_qr_data }}" alt="QR код за Google Authenticator"><div><strong>Първоначална настройка</strong><small>Сканирай QR кода само с твоя телефон.</small><small>Ако не можеш да сканираш, използвай ключа:</small><code>{{ totp_secret }}</code></div></div>{% else %}<div class="auth-ready">Authenticator вече е свързан. Въведи текущия код от приложението.</div>{% endif %}
+    <form id="verify-form" class="login-verify-form">
+      <label for="login-code">Код от Google Authenticator</label>
+      <input id="login-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="123456" autocomplete="one-time-code" required autofocus>
+      <button class="primary-btn" type="submit">Влез в панела <span>→</span></button>
+    </form>
+    <div id="login-message" class="message" role="status"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='login.js') }}"></script>{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Поръчай от Лавка{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">Бързо. Вкусно. Точно за теб.</p><h1>Обядът ти<br><em>те чака.</em></h1><p class="hero-copy">Избери какво искаш, поръчай предварително и вземи храната си с личния код.</p><a class="hero-action" href="#menu">Разгледай менюто <span>↓</span></a></div>
+  <div class="hero-art" aria-hidden="true"><div class="hero-photo hero-photo-main"><img src="{{ url_for('static', filename='images/sandwich.jpg') }}" alt=""><span>Най-любимо</span></div><div class="hero-photo hero-photo-small hero-photo-drink"><img src="{{ url_for('static', filename='images/orange-juice.png') }}" alt=""></div><div class="hero-photo hero-photo-small hero-photo-pizza"><img src="{{ url_for('static', filename='images/pizza.png') }}" alt=""></div></div>
+</section>
+<section class="how-it-works" aria-label="Как работи">
+  <div class="how-step"><span>1</span><div><strong>Избираш</strong><small>Любимите си неща</small></div></div>
+  <div class="how-line" aria-hidden="true"></div>
+  <div class="how-step"><span>2</span><div><strong>Поръчваш</strong><small>Със своето име</small></div></div>
+  <div class="how-line" aria-hidden="true"></div>
+  <div class="how-step"><span>3</span><div><strong>Получаваш</strong><small>С личния си код</small></div></div>
+</section>
+<section id="menu" class="order-layout">
+  <div class="menu-area">
+    <div class="section-heading"><div><p class="eyebrow">Днешното меню</p><h2>Избери своето</h2></div><span class="pill">{{ products|length }} продукта</span></div>
+    <div class="category-tabs" role="tablist" aria-label="Категории продукти"><button class="category-tab active" type="button" data-category="all">Всички</button>{% for category in categories %}<button class="category-tab" type="button" data-category="{{ category }}">{{ category }}</button>{% endfor %}</div>
+    <p id="menu-feedback" class="menu-feedback" role="status" aria-live="polite">Покажи ми нещо вкусно!</p>
+    <div class="product-grid">
+      {% for product in products %}
+      <article class="product-card" data-product-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}" data-category="{{ product.category }}">
+        <div class="product-photo"><img src="{{ url_for('static', filename='images/' ~ product.image) }}" alt="{{ product.name }}"></div><div class="product-info"><h3>{{ product.name }}</h3><p>{{ product.description }}</p><strong>{{ '%.2f'|format(product.price) }} €</strong></div>
+        <button class="add-btn" type="button" aria-label="Добави {{ product.name }}"><span>Добави</span><b aria-hidden="true">+</b></button>
+      </article>
+      {% endfor %}
+    </div>
+    <p id="no-products" class="empty-filter hidden">В тази категория още няма продукти.</p>
+  </div>
+  <aside class="cart-panel">
+    <div class="cart-heading"><div><p class="eyebrow">Стъпка 2</p><h2>Твоята поръчка</h2></div><span id="cart-count" aria-label="Брой продукти в количката">0</span></div>
+    <div id="cart-items" class="cart-items"><div class="empty-cart">Количката е празна.<br>Добави нещо вкусно!</div></div>
+    <div class="cart-total"><span>Общо</span><strong id="cart-total">0.00 €</strong></div>
+    <form id="order-form"><label for="customer-name">Как се казваш?</label><input id="customer-name" name="customer_name" maxlength="80" placeholder="Например: Иван" autocomplete="name" required><small class="field-help">Напиши собственото си име, за да те познаем.</small><button class="primary-btn" type="submit">Потвърди поръчката <span>→</span></button></form>
+    <div id="order-message" class="message" role="status"></div>
+  </aside>
+</section>
+<section id="confirmation" class="confirmation hidden" aria-live="polite"></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

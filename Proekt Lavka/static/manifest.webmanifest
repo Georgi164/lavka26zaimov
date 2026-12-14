@@ -1,0 +1,18 @@
+{
+  "name": "Лавка — училищна столова",
+  "short_name": "Лавка",
+  "description": "Лесна предварителна поръчка от училищната лавка.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f7f1",
+  "theme_color": "#245b48",
+  "lang": "bg",
+  "icons": [
+    {
+      "src": "/static/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
